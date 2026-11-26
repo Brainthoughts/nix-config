@@ -210,6 +210,7 @@
           model = "morpheus/cyankiwi/Qwen3.8-Flash-Next-AWQ-INT4";
           providers = {
             morpheus = builtins.fromJSON (builtins.readFile ./_/morpheus.json);
+            local = builtins.fromJSON (builtins.readFile ./_/local.json);
           };
         };
         cli = {

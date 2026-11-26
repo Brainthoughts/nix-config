@@ -1,0 +1,45 @@
+{
+  "package": "aisdk:@ai-sdk/openai-compatible",
+  "name": "Local llama.cpp",
+  "settings": {
+    "baseURL": "http://192.168.188.30:8080/v1",
+    "apiKey": "local"
+  },
+  "models": {
+    "ornith-1.5-35b": {
+      "name": "Ornith 1.5 (35B-A3B)",
+      "capabilities": {
+        "tools": true,
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "limit": {
+        "context": 262144
+      },
+      "body": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "preserve_thinking": true
+        }
+      },
+      "variants": [
+        {
+          "id": "low",
+          "disabled": true
+        },
+        {
+          "id": "medium",
+          "disabled": true
+        },
+        {
+          "id": "high",
+          "disabled": true
+        }
+      ]
+    }
+  }
+}
