@@ -126,12 +126,8 @@
         auth_mode = "none"
         bind = "127.0.0.1:${port}"
         fps = 60
-        bitrate = 20000000
-        quality = 23
-        capture_mode = "wlr"
-        egfx_codec = "avc420"
+        bitrate = ${toString (20 * 1000 * 1000)}
         keyboard_layout_policy = "compositor"
-        audio_mode = "redirect"
         on_session_start = "${takeover}/bin/hypr-rdp-takeover"
         on_session_end = "${release}/bin/hypr-rdp-release"
       '';
