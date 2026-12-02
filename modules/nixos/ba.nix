@@ -23,6 +23,7 @@
         abiVersions = [ "x86_64" ];
         platformVersions = [
           "36"
+          "37"
         ];
       };
 
@@ -31,14 +32,16 @@
     {
       # Set the environment variables so emulator knows where the unified SDK lives
       home.sessionVariables = {
-        ANDROID_HOME = "${myAndroidSdk}/libexec/android-sdk";
-        ANDROID_SDK_ROOT = "${myAndroidSdk}/libexec/android-sdk";
-        ANDROID_AVD_HOME = "$HOME/.android/avd";
+        # ANDROID_HOME = "${myAndroidSdk}/libexec/android-sdk";
+        # ANDROID_SDK_ROOT = "${myAndroidSdk}/libexec/android-sdk";
+        # ANDROID_AVD_HOME = "$HOME/.android/avd";
       };
 
       home.packages = with pkgs; [
-        (lib.lowPrio myAndroidSdk)
+        # (lib.lowPrio myAndroidSdk)
         chromium
+        android-studio
+        android-tools
       ];
     };
 }
