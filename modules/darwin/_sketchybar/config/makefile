@@ -1,2 +1,0 @@
-all:
-	(cd helpers && $(MAKE))
