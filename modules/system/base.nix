@@ -64,6 +64,11 @@
         };
       };
 
+      nix.gc = {
+        automatic = true;
+        options = "--delete-older-than 7d";
+      };
+
       fonts = {
         packages = with pkgs; [
           config.my.nerd-font.package
@@ -87,6 +92,10 @@
 
     { pkgs, config, ... }:
     {
+      # this is internal compatibility configuration
+      # for home-manager, don't change this!
+      home.stateVersion = "23.11";
+
       imports = [ self.homeModules.base ];
 
       home.packages = with pkgs; [
