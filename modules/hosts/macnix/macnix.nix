@@ -139,7 +139,7 @@ in
 
   flake.homeModules.macnix = {
     imports = [
-      self.homeModules.nixos
+      self.homeModules.base
     ];
   };
 }

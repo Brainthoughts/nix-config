@@ -53,7 +53,7 @@ in
     { pkgs, ... }:
     {
       imports = [
-        self.homeModules.nixos
+        self.homeModules.base
       ];
     };
 

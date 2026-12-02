@@ -88,7 +88,7 @@
       };
     };
 
-  flake.homeModules.nixos =
+  flake.homeModules.base =
 
     { pkgs, config, ... }:
     {
@@ -96,7 +96,7 @@
       # for home-manager, don't change this!
       home.stateVersion = "23.11";
 
-      imports = [ self.homeModules.base ];
+      imports = [ self.homeModules.cli-base ];
 
       home.packages = with pkgs; [
         # Commands

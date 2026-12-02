@@ -1,6 +1,6 @@
 { self, ... }:
 {
-  flake.homeModules.base =
+  flake.homeModules.cli-base =
     { pkgs, ... }:
     {
 

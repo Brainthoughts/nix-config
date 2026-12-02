@@ -92,7 +92,7 @@ in
     { pkgs, lib, ... }:
     {
       imports = [
-        self.homeModules.nixos
+        self.homeModules.base
         self.homeModules.rdp-client
       ];
 
