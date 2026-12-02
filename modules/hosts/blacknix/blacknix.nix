@@ -27,6 +27,7 @@ in
         self.nixosModules.regreet
         self.nixosModules.hyprland
         self.nixosModules."1password"
+        self.nixosModules.rdp-server
       ];
 
       home-manager.users.${config.my.username} = self.homeModules.blacknix;
@@ -84,6 +85,7 @@ in
     {
       imports = [
         self.homeModules.nixos
+        self.homeModules.rdp-server
       ];
 
       home.packages = with pkgs; [

@@ -39,6 +39,10 @@
       url = "github:oraios/serena";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hypr-rdp = {
+      url = "github:MuNeNICK/hypr-rdp";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

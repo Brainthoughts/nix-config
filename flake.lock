@@ -91,6 +91,26 @@
         "type": "github"
       }
     },
+    "hypr-rdp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795323245,
+        "narHash": "sha256-Nfbh9wkIojOOlqYhKDdzvgR1mDGon1MzRl3Az+Hr0v8=",
+        "owner": "MuNeNICK",
+        "repo": "hypr-rdp",
+        "rev": "42a80054635d32edbdf485f6f3dc8b2df6cd05d8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MuNeNICK",
+        "repo": "hypr-rdp",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -274,6 +294,7 @@
         "disko": "disko",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
+        "hypr-rdp": "hypr-rdp",
         "import-tree": "import-tree",
         "microvm": "microvm",
         "nix-darwin": "nix-darwin",
