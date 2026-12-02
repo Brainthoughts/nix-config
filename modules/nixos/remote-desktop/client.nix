@@ -16,6 +16,7 @@
           freerdp
           openssh
           libnotify
+          hyprland
         ];
         text = ''
           export SDL_APP_ID=${lib.escapeShellArg cfg.windowClass}
@@ -42,6 +43,10 @@
             notify-send "Remote desktop" "could not start hypr-rdp on ${cfg.server}"
             exit 1
           fi
+
+          # Local keybinds are off for the remote window; SUPER + SHIFT +
+          # Escape leaves the submap.
+          hyprctl dispatch 'hl.dsp.submap("passthrough")' >/dev/null 2>&1 || true
 
           # /u is only here to keep FreeRDP from showing its credential
           # dialog; the server runs with auth_mode = "none".
@@ -89,31 +94,6 @@
           categories = [ "Network" ];
           icon = "computer";
         };
-
-        # While the RDP window is focused, disable all local keybinds so keys
-        # are forwarded to the remote session. Focus reasons are bit flags;
-        # FOCUS_REASON_FFM (1) is follow-mouse hover, which must not enter
-        # passthrough. Clicking, launching or switching to the window does.
-        wayland.windowManager.hyprland.extraConfig = ''
-          hl.on("window.active", function(win, reason)
-            if win and win.class == "${cfg.windowClass}" then
-              if (reason or 0) % 2 == 0 then
-                hl.dispatch(hl.dsp.submap("passthrough"))
-              end
-            else
-              hl.dispatch(hl.dsp.submap("reset"))
-            end
-          end)
-
-          -- Explicit toggle while the RDP window is focused; inside the
-          -- submap the same key resets it.
-          hl.bind("SUPER + SHIFT + Escape", function()
-            local win = hl.get_active_window()
-            if win and win.class == "${cfg.windowClass}" then
-              hl.dispatch(hl.dsp.submap("passthrough"))
-            end
-          end)
-        '';
       };
     };
 }

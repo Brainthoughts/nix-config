@@ -168,8 +168,9 @@
             # lua
             ''
               -- Disables all local keybinds so keys reach the focused client.
-              -- Enter with hl.dsp.submap("passthrough"); the escape bind below
-              -- is the only local shortcut while it is active.
+              -- Enter and exit with SUPER + SHIFT + Escape; the RDP launcher
+              -- also enters it when it starts.
+              hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("passthrough"))
               hl.define_submap("passthrough", function()
                 hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("reset"))
               end)
