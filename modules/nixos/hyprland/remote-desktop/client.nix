@@ -52,7 +52,7 @@
           # dialog; the server runs with auth_mode = "none".
           sdl-freerdp /v:127.0.0.1:${toString cfg.localPort} \
             /u:ignored \
-            /sec:tls /p /cert:ignore +dynamic-resolution
+            /sec:tls /p /cert:ignore +dynamic-resolution -grab-keyboard
         '';
       };
     in

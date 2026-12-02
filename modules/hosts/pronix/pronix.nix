@@ -93,6 +93,7 @@ in
     {
       imports = [
         self.homeModules.nixos
+        self.homeModules.rdp-client
       ];
 
       home.packages = with pkgs; [

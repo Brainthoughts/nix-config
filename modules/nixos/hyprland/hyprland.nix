@@ -37,7 +37,6 @@
         self.homeModules.kitty
         self.homeModules.firefox
         self.homeModules.apps
-        self.homeModules.rdp-client
       ];
 
       home.packages = with pkgs; [
@@ -167,14 +166,6 @@
           extraConfig =
             # lua
             ''
-              -- Disables all local keybinds so keys reach the focused client.
-              -- Enter and exit with SUPER + SHIFT + Escape; the RDP launcher
-              -- also enters it when it starts.
-              hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("passthrough"))
-              hl.define_submap("passthrough", function()
-                hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("reset"))
-              end)
-
               -- mouse
               hl.bind("${mainMod} + mouse:272", hl.dsp.window.drag(), { mouse = true })
 
@@ -238,6 +229,22 @@
 
               hl.bind("${mainMod} + Escape", hl.dsp.exec_cmd("${lib.getExe pkgs.hyprlock}"))
 
+              -- submaps
+              -- passthrough
+              hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("passthrough"))
+              hl.define_submap("passthrough", function()
+                hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("reset"))
+              end)
+
+              hl.on("keybinds.submap", function(name)
+                hl.config({
+                  general = {
+                    ["col.active_border"] = (name == "passthrough") and "rgb(be95ff)" or "rgb(78a9ff)",
+                  },
+                })
+              end)
+
+
               -- device specific input settings
               hl.device(
                 {
@@ -252,12 +259,6 @@
                   float = true
                 },
                 border_color = "#33b1ff"
-              })
-              hl.window_rule({
-                match = {
-                  modal = true
-                },
-                border_color = "#be95ff"
               })
               hl.window_rule({
                 match = {
