@@ -67,7 +67,7 @@ in
             };
           };
           settings = {
-            SHUTDOWNCMD = "“${pkgs.lib.getExe' pkgs.systemd "shutdown"}”";
+            SHUTDOWNCMD = "${pkgs.lib.getExe' pkgs.systemd "shutdown"}";
           };
         };
 
