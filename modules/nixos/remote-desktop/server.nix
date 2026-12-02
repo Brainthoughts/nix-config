@@ -140,7 +140,7 @@
       home.file.".config/hypr-rdp/config.toml".text = ''
         auth_mode = "none"
         bind = "127.0.0.1:${port}"
-        fps = 60
+        fps = 30
         bitrate = ${toString (20 * 1000 * 1000)}
         egfx_codec = "${cfg.egfxCodec}"
         keyboard_layout_policy = "compositor"
