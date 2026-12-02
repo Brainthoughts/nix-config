@@ -25,19 +25,8 @@
           description = ''
             EGFX codec. ClearCodec is lossless and well suited to text work;
             AVC420 is lossy but much cheaper for video and full-screen motion.
-          '';
-        };
-        h264Backend = lib.mkOption {
-          type = lib.types.enum [
-            "software"
-            "vaapi"
-            "auto"
-          ];
-          default = "software";
-          description = ''
-            H.264 encoder backend, only used when egfxCodec is not clearcodec.
-            vaapi is broken here: the client's OpenH264 decoder rejects the
-            stream (single-threaded picture-queue leak, cisco/openh264#3872).
+            AVC is currently not usable here: the client's OpenH264 decoder
+            rejects the VA-API stream (cisco/openh264#3872).
           '';
         };
       };
@@ -148,23 +137,16 @@
 
       # TLS is mandatory in hypr-rdp, so the self-signed cert is generated
       # next to this file on first start.
-      home.file.".config/hypr-rdp/config.toml".text =
-        lib.concatStringsSep "\n" (
-          [
-            ''auth_mode = "none"''
-            ''bind = "127.0.0.1:${port}"''
-            "fps = 60"
-            "bitrate = ${toString (20 * 1000 * 1000)}"
-            ''egfx_codec = "${cfg.egfxCodec}"''
-          ]
-          ++ lib.optional (cfg.egfxCodec != "clearcodec") ''h264_backend = "${cfg.h264Backend}"''
-          ++ [
-            ''keyboard_layout_policy = "compositor"''
-            ''on_session_start = "${takeover}/bin/hypr-rdp-takeover"''
-            ''on_session_end = "${release}/bin/hypr-rdp-release"''
-          ]
-        )
-        + "\n";
+      home.file.".config/hypr-rdp/config.toml".text = ''
+        auth_mode = "none"
+        bind = "127.0.0.1:${port}"
+        fps = 60
+        bitrate = ${toString (20 * 1000 * 1000)}
+        egfx_codec = "${cfg.egfxCodec}"
+        keyboard_layout_policy = "compositor"
+        on_session_start = "${takeover}/bin/hypr-rdp-takeover"
+        on_session_end = "${release}/bin/hypr-rdp-release"
+      '';
 
       systemd.user.services.hypr-rdp = {
         Unit = {

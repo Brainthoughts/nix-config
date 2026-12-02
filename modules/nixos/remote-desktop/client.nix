@@ -5,7 +5,6 @@
       pkgs,
       lib,
       config,
-      osConfig,
       ...
     }:
     let
@@ -44,8 +43,10 @@
             exit 1
           fi
 
+          # /u is only here to keep FreeRDP from showing its credential
+          # dialog; the server runs with auth_mode = "none".
           sdl-freerdp /v:127.0.0.1:${toString cfg.localPort} \
-            /u:${lib.escapeShellArg cfg.username} \
+            /u:ignored \
             /sec:tls /p /cert:ignore +dynamic-resolution
         '';
       };
@@ -56,16 +57,6 @@
           type = lib.types.str;
           default = "blacknix";
           description = "Host running the hypr-rdp server, reached over SSH.";
-        };
-        username = lib.mkOption {
-          type = lib.types.str;
-          default = osConfig.my.username;
-          defaultText = lib.literalExpression "osConfig.my.username";
-          description = ''
-            Username sent to the RDP server. The server runs with auth_mode
-            "none", so it is ignored; it only suppresses FreeRDP's credential
-            dialog.
-          '';
         };
         localPort = lib.mkOption {
           type = lib.types.port;
@@ -91,10 +82,6 @@
           rdp
         ];
 
-        # Make 1Password the default agent for the whole session, including
-        # applications launched from fuzzel/uwsm that never read a shell rc.
-        home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.1password/agent.sock";
-
         xdg.desktopEntries."rdp-${cfg.server}" = {
           name = "Remote ${cfg.server}";
           exec = "rdp-${cfg.server}";
@@ -111,7 +98,7 @@
           hl.on("window.active", function(win, reason)
             if win and win.class == "${cfg.windowClass}" then
               if (reason or 0) % 2 == 0 then
-                hl.dispatch(hl.dsp.submap("rdp"))
+                hl.dispatch(hl.dsp.submap("passthrough"))
               end
             else
               hl.dispatch(hl.dsp.submap("reset"))
@@ -123,12 +110,8 @@
           hl.bind("SUPER + SHIFT + Escape", function()
             local win = hl.get_active_window()
             if win and win.class == "${cfg.windowClass}" then
-              hl.dispatch(hl.dsp.submap("rdp"))
+              hl.dispatch(hl.dsp.submap("passthrough"))
             end
-          end)
-
-          hl.define_submap("rdp", function()
-            hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("reset"))
           end)
         '';
       };

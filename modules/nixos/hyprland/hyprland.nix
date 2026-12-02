@@ -167,6 +167,13 @@
           extraConfig =
             # lua
             ''
+              -- Disables all local keybinds so keys reach the focused client.
+              -- Enter with hl.dsp.submap("passthrough"); the escape bind below
+              -- is the only local shortcut while it is active.
+              hl.define_submap("passthrough", function()
+                hl.bind("SUPER + SHIFT + Escape", hl.dsp.submap("reset"))
+              end)
+
               -- mouse
               hl.bind("${mainMod} + mouse:272", hl.dsp.window.drag(), { mouse = true })
 
