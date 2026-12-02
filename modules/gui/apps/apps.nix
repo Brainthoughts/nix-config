@@ -3,7 +3,7 @@
   ...
 }:
 {
-  flake.homeModules.apps =
+  flake.homeModules.apps-base =
     {
       pkgs,
       lib,
@@ -20,6 +20,10 @@
       programs = {
         element-desktop.enable = true;
         mpv.enable = true;
+        thunderbird = {
+          enable = true;
+          profiles = { };
+        };
         vesktop.enable = true;
       };
     };

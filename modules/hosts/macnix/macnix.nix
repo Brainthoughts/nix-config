@@ -67,7 +67,7 @@ in
             };
           };
           settings = {
-            SHUTDOWNCMD = "“${pkgs.lib.getExe' pkgs.systemd "shutdown"}”";
+            SHUTDOWNCMD = "${pkgs.lib.getExe' pkgs.systemd "shutdown"}";
           };
         };
 
@@ -139,7 +139,7 @@ in
 
   flake.homeModules.macnix = {
     imports = [
-      self.homeModules.nixos
+      self.homeModules.base
     ];
   };
 }

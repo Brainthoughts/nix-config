@@ -36,7 +36,7 @@
         ./_/waybar
         self.homeModules.kitty
         self.homeModules.firefox
-        self.homeModules.apps
+        self.homeModules.apps-base
       ];
 
       home.packages = with pkgs; [

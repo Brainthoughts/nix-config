@@ -100,7 +100,7 @@
     in
     {
       imports = [
-        self.homeModules.nixos
+        self.homeModules.base
       ];
 
       # MCP server binaries are only referenced as strings in the generated

@@ -64,6 +64,11 @@
         };
       };
 
+      nix.gc = {
+        automatic = true;
+        options = "--delete-older-than 7d";
+      };
+
       fonts = {
         packages = with pkgs; [
           config.my.nerd-font.package
@@ -83,11 +88,15 @@
       };
     };
 
-  flake.homeModules.nixos =
+  flake.homeModules.base =
 
     { pkgs, config, ... }:
     {
-      imports = [ self.homeModules.base ];
+      # this is internal compatibility configuration
+      # for home-manager, don't change this!
+      home.stateVersion = "23.11";
+
+      imports = [ self.homeModules.cli-base ];
 
       home.packages = with pkgs; [
         # Commands

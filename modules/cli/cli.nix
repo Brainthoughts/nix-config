@@ -1,6 +1,6 @@
 { self, ... }:
 {
-  flake.homeModules.base =
+  flake.homeModules.cli-base =
     { pkgs, ... }:
     {
 
@@ -12,33 +12,21 @@
         self.homeModules.readline
       ];
 
-      # this is internal compatibility configuration
-      # for home-manager, don't change this!
-      home.stateVersion = "23.11";
-
       home.packages = with pkgs; [
         ## Commands
         file
         qemu
         xxd
+        dig
 
         # javascript
         nodejs
 
         # Python
         python3
-        # pdm # also broken rn
-        pre-commit
-
-        # rust
-        rustc # needed for tide
-
-        # clang
-        lldb
 
         # low-level misc
-        gdb
-        # tshark # broken hash rn
+        gdb # TODO: replace with pwndbg
       ];
 
       programs = {
