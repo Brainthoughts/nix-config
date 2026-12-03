@@ -5,6 +5,7 @@
     {
 
       imports = [
+        self.homeModules.bat
         self.homeModules.fish
         self.homeModules.starship
         self.homeModules.tmux
@@ -30,9 +31,6 @@
       ];
 
       programs = {
-        bat = {
-          enable = true;
-        };
         btop = {
           enable = true;
           settings = {

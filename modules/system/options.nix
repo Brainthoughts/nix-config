@@ -47,7 +47,7 @@
             white = "#dfdfe0";
             orange = "#3ddbd9";
             pink = "#ff7eb6";
-            # accents, bright (kitty color8..15)
+            # accents, bright (nightfox shade(0.15))
             black_bright = "#484848";
             red_bright = "#f16da6";
             green_bright = "#46c880";
@@ -56,6 +56,8 @@
             magenta_bright = "#c8a5ff";
             cyan_bright = "#52bdff";
             white_bright = "#e4e4e5";
+            orange_bright = "#5ae0df";
+            pink_bright = "#ff91c1";
           };
           description = "Carbonfox palette, ported from nightfox.nvim @ 4dacd3f.";
         };
