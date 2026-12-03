@@ -56,8 +56,6 @@
             magenta_bright = "#c8a5ff";
             cyan_bright = "#52bdff";
             white_bright = "#e4e4e5";
-            orange_bright = "#5ae0df";
-            pink_bright = "#ff91c1";
           };
           description = "Carbonfox palette, ported from nightfox.nvim @ 4dacd3f.";
         };
