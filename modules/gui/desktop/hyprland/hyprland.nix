@@ -30,6 +30,9 @@
       osConfig,
       ...
     }:
+    let
+      c = self.lib.theme.mkColors osConfig.my.colorscheme;
+    in
     {
 
       imports = [
@@ -103,16 +106,16 @@
               launch-prefix = "${lib.getExe pkgs.uwsm} app --";
             };
             colors = {
-              background = "#161616ff";
-              text = "#f2f4f8ff";
-              prompt = "#535353ff";
-              placeholder = "#282828ff";
-              input = "#f2f4f8ff";
-              match = "#78a9ffff";
-              selection = "#484848ff";
-              selection-text = "#f2f4f8ff";
-              selection-match = "#78a9ffff";
-              border = "#be95ffff";
+              background = c.bg1.hexa 1.0;
+              text = c.fg1.hexa 1.0;
+              prompt = c.bg4.hexa 1.0;
+              placeholder = c.black.hexa 1.0;
+              input = c.fg1.hexa 1.0;
+              match = c.blue.hexa 1.0;
+              selection = c.black_bright.hexa 1.0;
+              selection-text = c.fg1.hexa 1.0;
+              selection-match = c.blue.hexa 1.0;
+              border = c.magenta.hexa 1.0;
             };
             border = {
               width = 2;
@@ -142,10 +145,10 @@
           settings = {
             font = osConfig.my.nerd-font.name;
 
-            background-color = "#161616";
-            text-color = "#f2f4f8";
-            border-color = "#be95ff";
-            progress-color = "#78a9ff";
+            background-color = c.bg1.hex;
+            text-color = c.fg1.hex;
+            border-color = c.magenta.hex;
+            progress-color = c.blue.hex;
 
             border-radius = "10";
             default-timeout = 5000;
@@ -239,7 +242,7 @@
               hl.on("keybinds.submap", function(name)
                 hl.config({
                   general = {
-                    ["col.active_border"] = (name == "passthrough") and "rgb(be95ff)" or "rgb(78a9ff)",
+                    ["col.active_border"] = (name == "passthrough") and "${c.magenta.hex}" or "${c.blue.hex}",
                   },
                 })
               end)
@@ -258,13 +261,13 @@
                 match = {
                   float = true
                 },
-                border_color = "#33b1ff"
+                border_color = "${c.cyan.hex}"
               })
               hl.window_rule({
                 match = {
                   fullscreen = true
                 },
-                border_color = "#ee5396"
+                border_color = "${c.red.hex}"
               })
 
               -- gestures
@@ -278,8 +281,8 @@
                 -- variables
                 general = {
                   border_size = 1,
-                  ["col.active_border"] = "rgb(78a9ff)",
-                  ["col.inactive_border"] = "rgba(53535380)",
+                  ["col.active_border"] = "${c.blue.hex}",
+                  ["col.inactive_border"] = "${c.bg4.hexa 0.5}",
                   resize_on_border = true,
                   gaps_in = 4,
                   gaps_out = 8,
@@ -314,7 +317,7 @@
                 misc = {
                   disable_hyprland_logo = true,
                   disable_splash_rendering = true,
-                  background_color = "#161616",
+                  background_color = "${c.bg1.hex}",
                   focus_on_activate = true,
                 },
               })
