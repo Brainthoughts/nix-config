@@ -207,7 +207,39 @@
           snapshot = false;
           autoupdate = false;
           lsp = true;
-          model = "morpheus/cyankiwi/Qwen3.8-Flash-Next-AWQ-INT4";
+          model = {
+            providerID = "opencode-go";
+            model = "deepseek-v4.1-flash";
+            variant = "max";
+          };
+          agents = {
+            plan = {
+              model = {
+                providerID = "opencode-go";
+                model = "deepseek-v4.1-flash";
+                variant = "max";
+              };
+            };
+            build = {
+              model = {
+                providerID = "opencode-go";
+                model = "deepseek-v4.1-flash";
+                variant = "max";
+              };
+            };
+            explore = {
+              model = {
+                providerID = "opencode-go";
+                model = "deepseek-v4.1-flash";
+              };
+            };
+            general = {
+              model = {
+                providerID = "opencode-go";
+                model = "deepseek-v4.1-flash";
+              };
+            };
+          };
           providers = {
             morpheus = builtins.fromJSON (builtins.readFile ./_/morpheus.json);
             local = builtins.fromJSON (builtins.readFile ./_/local.json);
