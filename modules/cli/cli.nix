@@ -123,10 +123,6 @@
         tealdeer = {
           enable = true;
         };
-        thunderbird = {
-          enable = true;
-          profiles = { };
-        };
         uv = {
           enable = true;
         };
