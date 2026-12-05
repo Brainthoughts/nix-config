@@ -67,6 +67,7 @@
 
       gtk = {
         enable = true;
+        font.name = osConfig.my.nerd-font.gui;
         colorScheme = "dark";
         # silence legacy warnings
         gtk4.theme = null;
@@ -83,6 +84,9 @@
             color_scheme_path = "${pkgs.libsForQt5.qt5ct}/share/qt5ct/colors/darker.conf";
             standard_dialogs = "xdgdesktopportal";
           };
+          Fonts = {
+            general = ''"${osConfig.my.nerd-font.gui}"'';
+          };
         };
 
         qt6ctSettings = {
@@ -91,6 +95,9 @@
             custom_palette = true;
             color_scheme_path = "${pkgs.kdePackages.qt6ct}/share/qt6ct/colors/darker.conf";
             standard_dialogs = "xdgdesktopportal";
+          };
+          Fonts = {
+            general = ''"${osConfig.my.nerd-font.gui}"'';
           };
         };
       };
