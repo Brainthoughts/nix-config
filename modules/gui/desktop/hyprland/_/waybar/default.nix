@@ -2,11 +2,13 @@
   config,
   lib,
   pkgs,
+  osConfig,
   ...
 }:
 
 let
 
+  c = osConfig.my.colorscheme;
   update_interval = 1;
   uwsm_app = app: "${lib.getExe pkgs.uwsm} app -- ${app}";
 
@@ -42,7 +44,21 @@ in
       enable = true;
       # enableInspect = true;
     };
-    style = ./style.css;
+    style = ''
+      /* carbonfox palette (my.colorscheme) */
+      window#waybar {
+        font-family: ${osConfig.my.nerd-font.gui};
+      }
+      @define-color nf_bg ${c.bg1};
+      @define-color nf_fg ${c.fg1};
+      /* nightfox inactive text is fg3; was ${c.bg4} (bg4) */
+      @define-color nf_dim ${c.fg3};
+      @define-color nf_info ${c.blue};
+      @define-color nf_notice ${c.cyan};
+      @define-color nf_warning ${c.magenta};
+      @define-color nf_critical ${c.red};
+    ''
+    + builtins.readFile ./style.css;
     settings = {
       mainBar = {
 

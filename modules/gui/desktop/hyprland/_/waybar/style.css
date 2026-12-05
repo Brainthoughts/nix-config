@@ -1,9 +1,8 @@
 window#waybar {
-  font-family: Hack Nerd Font;
   font-size: 16px;
 
-  background-color: #161616;
-  color: #f2f4f8;
+  background-color: @nf_bg;
+  color: @nf_fg;
 
   transition-property: background-color;
   transition-duration: .5s;
@@ -13,25 +12,25 @@ window#waybar {
 .disconnected,
 .muted,
 .disabled {
-  color: #535353;
+  color: @nf_dim;
 }
 
 .info,
 .connected {
-  color: #78a9ff;
+  color: @nf_info;
 }
 
 .notice {
-  color: #33b1ff;
+  color: @nf_notice;
 }
 
 .warning,
 .warn {
-  color: #be95ff;
+  color: @nf_warning;
 }
 
 .critical {
-  color: #ee5396;
+  color: @nf_critical;
 }
 
 button {
@@ -51,12 +50,12 @@ button {
 }
 
 #workspaces button:not(.active) {
-  color: #535353;
+  color: @nf_dim;
 }
 
 #workspaces button:hover {
-  background-color: #78a9ff;
-  color: black;
+  background-color: @nf_info;
+  color: @nf_bg;
 }
 
 #tray * {

@@ -5,6 +5,8 @@
     {
 
       imports = [
+        self.homeModules.bat
+        self.homeModules.btop
         self.homeModules.fish
         self.homeModules.starship
         self.homeModules.tmux
@@ -30,16 +32,6 @@
       ];
 
       programs = {
-        bat = {
-          enable = true;
-        };
-        btop = {
-          enable = true;
-          settings = {
-            vim_keys = true;
-            update_ms = 500;
-          };
-        };
         eza = {
           enable = true;
         };
@@ -122,10 +114,6 @@
         };
         tealdeer = {
           enable = true;
-        };
-        thunderbird = {
-          enable = true;
-          profiles = { };
         };
         uv = {
           enable = true;

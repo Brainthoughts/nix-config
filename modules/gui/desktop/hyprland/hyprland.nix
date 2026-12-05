@@ -30,6 +30,9 @@
       osConfig,
       ...
     }:
+    let
+      c = self.lib.theme.mkColors osConfig.my.colorscheme;
+    in
     {
 
       imports = [
@@ -64,6 +67,7 @@
 
       gtk = {
         enable = true;
+        font.name = osConfig.my.nerd-font.gui;
         colorScheme = "dark";
         # silence legacy warnings
         gtk4.theme = null;
@@ -80,6 +84,9 @@
             color_scheme_path = "${pkgs.libsForQt5.qt5ct}/share/qt5ct/colors/darker.conf";
             standard_dialogs = "xdgdesktopportal";
           };
+          Fonts = {
+            general = ''"${osConfig.my.nerd-font.gui}"'';
+          };
         };
 
         qt6ctSettings = {
@@ -88,6 +95,9 @@
             custom_palette = true;
             color_scheme_path = "${pkgs.kdePackages.qt6ct}/share/qt6ct/colors/darker.conf";
             standard_dialogs = "xdgdesktopportal";
+          };
+          Fonts = {
+            general = ''"${osConfig.my.nerd-font.gui}"'';
           };
         };
       };
@@ -98,21 +108,21 @@
           enable = true;
           settings = {
             main = {
-              font = osConfig.my.nerd-font.name;
+              font = osConfig.my.nerd-font.gui;
               terminal = "${lib.getExe pkgs.kitty}";
               launch-prefix = "${lib.getExe pkgs.uwsm} app --";
             };
             colors = {
-              background = "#161616ff";
-              text = "#f2f4f8ff";
-              prompt = "#535353ff";
-              placeholder = "#282828ff";
-              input = "#f2f4f8ff";
-              match = "#78a9ffff";
-              selection = "#484848ff";
-              selection-text = "#f2f4f8ff";
-              selection-match = "#78a9ffff";
-              border = "#be95ffff";
+              background = c.bg1.hexa 1.0;
+              text = c.fg1.hexa 1.0;
+              prompt = c.bg4.hexa 1.0;
+              placeholder = c.black.hexa 1.0;
+              input = c.fg1.hexa 1.0;
+              match = c.blue.hexa 1.0;
+              selection = c.black_bright.hexa 1.0;
+              selection-text = c.fg1.hexa 1.0;
+              selection-match = c.blue.hexa 1.0;
+              border = c.magenta.hexa 1.0;
             };
             border = {
               width = 2;
@@ -121,12 +131,93 @@
         };
         hyprlock = {
           enable = true;
-          # settings = {
-          #   general = {
-          #     hide_cursor = true;
-          #     ignore_empty_input = true;
-          #   };
-          # };
+          settings = {
+            general = {
+              hide_cursor = true;
+              ignore_empty_input = true;
+            };
+
+            animations = {
+              enabled = true;
+              bezier = "linear, 1, 1, 0, 0";
+              animation = [
+                "fadeIn, 1, 5, linear"
+                "fadeOut, 1, 5, linear"
+                "inputFieldDots, 1, 2, linear"
+              ];
+            };
+
+            background = [
+              {
+                monitor = "";
+                path = "screenshot";
+                color = "rgb(${c.bg1.bare})";
+                blur_passes = 3;
+                blur_size = 8;
+                brightness = 0.75;
+                noise = 0.02;
+              }
+            ];
+
+            "input-field" = [
+              {
+                monitor = "";
+                size = "15%, 4%";
+                position = "0, -60";
+                halign = "center";
+                valign = "center";
+                rounding = 10;
+                outline_thickness = 2;
+                outer_color = "rgba(${c.blue.barea 0.7})";
+                inner_color = "rgba(${c.bg2.barea 0.85})";
+                font_color = "rgb(${c.fg1.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                placeholder_text = ''<span foreground="##${c.fg3.bare}">Password...</span>'';
+                check_color = "rgb(${c.yellow.bare})";
+                fail_color = "rgb(${c.red.bare})";
+                capslock_color = "rgb(${c.yellow.bare})";
+                fade_on_empty = false;
+                dots_center = true;
+                dots_size = 0.25;
+                dots_spacing = 0.2;
+                shadow_color = "rgba(${c.bg0.barea 0.5})";
+                shadow_passes = 1;
+              }
+            ];
+
+            label = [
+              {
+                monitor = "";
+                text = ''<span font_weight="ultrabold">$TIME</span>'';
+                color = "rgb(${c.fg1.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                font_size = 96;
+                position = "0, 300";
+                halign = "center";
+                valign = "center";
+              }
+              {
+                monitor = "";
+                text = ''cmd[update:60000] date +"%A, %d %B"'';
+                color = "rgb(${c.fg2.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                font_size = 24;
+                position = "0, 220";
+                halign = "center";
+                valign = "center";
+              }
+              {
+                monitor = "";
+                text = ''<span font_weight="bold"> $USER</span>'';
+                color = "rgb(${c.fg3.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                font_size = 18;
+                position = "0, -130";
+                halign = "center";
+                valign = "center";
+              }
+            ];
+          };
         };
       };
 
@@ -140,12 +231,12 @@
         mako = {
           enable = true;
           settings = {
-            font = osConfig.my.nerd-font.name;
+            font = osConfig.my.nerd-font.gui;
 
-            background-color = "#161616";
-            text-color = "#f2f4f8";
-            border-color = "#be95ff";
-            progress-color = "#78a9ff";
+            background-color = c.bg1.hex;
+            text-color = c.fg1.hex;
+            border-color = c.magenta.hex;
+            progress-color = c.blue.hex;
 
             border-radius = "10";
             default-timeout = 5000;
@@ -239,7 +330,7 @@
               hl.on("keybinds.submap", function(name)
                 hl.config({
                   general = {
-                    ["col.active_border"] = (name == "passthrough") and "rgb(be95ff)" or "rgb(78a9ff)",
+                    ["col.active_border"] = (name == "passthrough") and "${c.magenta.hex}" or "${c.blue.hex}",
                   },
                 })
               end)
@@ -258,13 +349,13 @@
                 match = {
                   float = true
                 },
-                border_color = "#33b1ff"
+                border_color = "${c.cyan.hex}"
               })
               hl.window_rule({
                 match = {
                   fullscreen = true
                 },
-                border_color = "#ee5396"
+                border_color = "${c.red.hex}"
               })
 
               -- gestures
@@ -278,8 +369,8 @@
                 -- variables
                 general = {
                   border_size = 1,
-                  ["col.active_border"] = "rgb(78a9ff)",
-                  ["col.inactive_border"] = "rgba(53535380)",
+                  ["col.active_border"] = "${c.blue.hex}",
+                  ["col.inactive_border"] = "${c.bg4.hexa 0.5}",
                   resize_on_border = true,
                   gaps_in = 4,
                   gaps_out = 8,
@@ -314,7 +405,7 @@
                 misc = {
                   disable_hyprland_logo = true,
                   disable_splash_rendering = true,
-                  background_color = "#161616",
+                  background_color = "${c.bg1.hex}",
                   focus_on_activate = true,
                 },
               })

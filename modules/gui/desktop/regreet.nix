@@ -14,7 +14,10 @@
           package = pkgs.bibata-cursors;
           name = "Bibata-Modern-Classic";
         };
-        font = config.my.nerd-font;
+        font = {
+          name = config.my.nerd-font.gui;
+          package = config.my.nerd-font.package;
+        };
         settings = {
           application_prefer_dark_theme = true;
         };
