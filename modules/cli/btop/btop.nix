@@ -63,11 +63,11 @@
         theme[process_end]="${c.green_bright}"
 
         theme[proc_pause_bg]="${c.red}"
-        theme[proc_follow_bg]="${c.blue}"
+        theme[proc_follow_bg]="${c.blue_bright}"
         theme[proc_banner_bg]="${c.magenta}"
-        theme[proc_banner_fg]="${c.fg0}"
-        theme[followed_bg]="${c.blue}"
-        theme[followed_fg]="${c.fg0}"
+        theme[proc_banner_fg]="${c.bg1}"
+        theme[followed_bg]="${c.blue_bright}"
+        theme[followed_fg]="${c.bg1}"
       '';
     in
     {
