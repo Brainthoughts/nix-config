@@ -1,0 +1,86 @@
+{ self, ... }:
+{
+  flake.homeModules.btop =
+    { osConfig, ... }:
+    let
+      c = osConfig.my.colorscheme;
+      tint = accent: self.lib.theme.blend c.bg1 accent 0.25;
+
+      # Keep btop's native start/mid/end gradient structure, but with
+      # carbonfox hues. The tinted starts mirror the default theme's dark,
+      # hue-specific gradient beginnings instead of a flat neutral grey.
+      theme = ''
+        theme[main_bg]="${c.bg1}"
+        theme[main_fg]="${c.fg1}"
+        theme[title]="${c.fg0}"
+        theme[hi_fg]="${c.blue}"
+        theme[selected_bg]="${c.sel1}"
+        theme[selected_fg]="${c.fg0}"
+        theme[inactive_fg]="${c.fg3}"
+        theme[graph_text]="${c.fg2}"
+        theme[meter_bg]="${c.bg3}"
+        theme[proc_misc]="${c.green}"
+        theme[cpu_box]="${c.green}"
+        theme[mem_box]="${c.yellow}"
+        theme[net_box]="${c.magenta}"
+        theme[proc_box]="${c.red}"
+        theme[div_line]="${c.bg4}"
+
+        theme[temp_start]="${c.blue}"
+        theme[temp_mid]="${c.magenta}"
+        theme[temp_end]="${c.pink}"
+
+        theme[cpu_start]="${c.green}"
+        theme[cpu_mid]="${c.yellow}"
+        theme[cpu_end]="${c.red}"
+
+        theme[free_start]="${tint c.green}"
+        theme[free_mid]="${c.green}"
+        theme[free_end]="${c.yellow}"
+
+        theme[cached_start]="${tint c.cyan}"
+        theme[cached_mid]="${c.cyan}"
+        theme[cached_end]="${c.cyan_bright}"
+
+        theme[available_start]="${tint c.yellow}"
+        theme[available_mid]="${c.yellow}"
+        theme[available_end]="${c.orange}"
+
+        theme[used_start]="${tint c.red}"
+        theme[used_mid]="${c.red}"
+        theme[used_end]="${c.red_bright}"
+
+        theme[download_start]="${tint c.blue}"
+        theme[download_mid]="${c.blue}"
+        theme[download_end]="${c.blue_bright}"
+
+        theme[upload_start]="${tint c.magenta}"
+        theme[upload_mid]="${c.magenta}"
+        theme[upload_end]="${c.magenta_bright}"
+
+        theme[process_start]="${c.green}"
+        theme[process_mid]="${c.yellow}"
+        theme[process_end]="${c.red}"
+
+        theme[proc_pause_bg]="${c.red}"
+        theme[proc_follow_bg]="${c.blue}"
+        theme[proc_banner_bg]="${c.magenta}"
+        theme[proc_banner_fg]="${c.fg0}"
+        theme[followed_bg]="${c.blue}"
+        theme[followed_fg]="${c.fg0}"
+      '';
+    in
+    {
+      programs.btop = {
+        enable = true;
+        settings = {
+          color_theme = "carbonfox";
+          theme_background = true;
+          truecolor = true;
+          vim_keys = true;
+          update_ms = 500;
+        };
+        themes.carbonfox = theme;
+      };
+    };
+}

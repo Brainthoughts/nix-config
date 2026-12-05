@@ -6,6 +6,7 @@
 
       imports = [
         self.homeModules.bat
+        self.homeModules.btop
         self.homeModules.fish
         self.homeModules.starship
         self.homeModules.tmux
@@ -31,13 +32,6 @@
       ];
 
       programs = {
-        btop = {
-          enable = true;
-          settings = {
-            vim_keys = true;
-            update_ms = 500;
-          };
-        };
         eza = {
           enable = true;
         };

@@ -8,6 +8,22 @@ let
     in
     lib.toLower (lib.fixedWidthString 2 "0" (lib.toHexString n));
 
+  # linear RGB mix between two hex colors (f = 0 -> a, f = 1 -> b)
+  blend =
+    a: b: f:
+    let
+      channel = i: hex: lib.fromHexString (lib.substring (i * 2) 2 (lib.removePrefix "#" hex));
+      mix =
+        i:
+        let
+          ca = channel i a;
+          cb = channel i b;
+          v = builtins.floor (ca + (cb - ca) * f + 0.5);
+        in
+        lib.fixedWidthString 2 "0" (lib.toLower (lib.toHexString v));
+    in
+    "#${mix 0}${mix 1}${mix 2}";
+
   mkColor = hex: {
     inherit hex;
     hexa = opacity: "${hex}${alpha opacity}";
@@ -21,7 +37,7 @@ in
   #   hex   "#78a9ff"    hexa   "#78a9ff80"
   #   bare  "78a9ff"     barea  "78a9ff80"
   flake.lib.theme = {
-    inherit alpha mkColor;
+    inherit alpha blend mkColor;
     mkColors = lib.mapAttrs (_: mkColor);
   };
 }
