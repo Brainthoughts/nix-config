@@ -14,6 +14,11 @@
             default = "Hack Nerd Font Mono";
             description = "The name of your preferred nerd font";
           };
+          ui = lib.mkOption {
+            type = lib.types.str;
+            default = "Hack Nerd Font";
+            description = "Nerd Font family used by graphical UI (waybar); the Mono variant renders icons too small there.";
+          };
           package = lib.mkOption {
             type = lib.types.package;
             default = pkgs.nerd-fonts.hack;

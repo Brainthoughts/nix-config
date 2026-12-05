@@ -47,7 +47,7 @@ in
     style = ''
       /* carbonfox palette (my.colorscheme) */
       window#waybar {
-        font-family: ${osConfig.my.nerd-font.name};
+        font-family: ${osConfig.my.nerd-font.ui};
       }
       @define-color nf_bg ${c.bg1};
       @define-color nf_fg ${c.fg1};
