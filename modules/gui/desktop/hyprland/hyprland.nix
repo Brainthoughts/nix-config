@@ -131,12 +131,104 @@
         };
         hyprlock = {
           enable = true;
-          # settings = {
-          #   general = {
-          #     hide_cursor = true;
-          #     ignore_empty_input = true;
-          #   };
-          # };
+          settings = {
+            general = {
+              hide_cursor = true;
+              ignore_empty_input = true;
+            };
+
+            animations = {
+              enabled = true;
+              bezier = "linear, 1, 1, 0, 0";
+              animation = [
+                "fadeIn, 1, 5, linear"
+                "fadeOut, 1, 5, linear"
+                "inputFieldDots, 1, 2, linear"
+              ];
+            };
+
+            background = [
+              {
+                monitor = "";
+                path = "screenshot";
+                color = "rgb(${c.bg1.bare})";
+                blur_passes = 3;
+                blur_size = 8;
+                brightness = 0.75;
+                noise = 0.02;
+              }
+            ];
+
+            "input-field" = [
+              {
+                monitor = "";
+                size = "15%, 4%";
+                position = "0, -60";
+                halign = "center";
+                valign = "center";
+                rounding = 10;
+                outline_thickness = 2;
+                outer_color = "rgba(${c.blue.barea 0.7})";
+                inner_color = "rgba(${c.bg2.barea 0.85})";
+                font_color = "rgb(${c.fg1.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                placeholder_text = ''<span foreground="##${c.fg3.bare}">Password...</span>'';
+                check_color = "rgb(${c.green.bare})";
+                fail_color = "rgb(${c.red.bare})";
+                capslock_color = "rgb(${c.yellow.bare})";
+                fade_on_empty = false;
+                dots_center = true;
+                dots_size = 0.25;
+                dots_spacing = 0.2;
+                shadow_color = "rgba(${c.bg0.barea 0.5})";
+                shadow_passes = 1;
+              }
+            ];
+
+            label = [
+              {
+                monitor = "";
+                text = ''<span font_weight="ultrabold">$TIME</span>'';
+                color = "rgb(${c.fg1.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                font_size = 96;
+                position = "0, 300";
+                halign = "center";
+                valign = "center";
+              }
+              {
+                monitor = "";
+                text = ''cmd[update:60000] date +"%A, %d %B"'';
+                color = "rgb(${c.fg2.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                font_size = 24;
+                position = "0, 220";
+                halign = "center";
+                valign = "center";
+              }
+              {
+                monitor = "";
+                text = ''<span font_weight="bold"> $USER</span>'';
+                color = "rgb(${c.fg3.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                font_size = 18;
+                position = "0, -130";
+                halign = "center";
+                valign = "center";
+              }
+              {
+                monitor = "";
+                text = "$LAYOUT";
+                color = "rgb(${c.fg3.bare})";
+                font_family = osConfig.my.nerd-font.gui;
+                font_size = 18;
+                onclick = "hyprctl switchxkblayout all next";
+                position = "280, -60";
+                halign = "center";
+                valign = "center";
+              }
+            ];
+          };
         };
       };
 
