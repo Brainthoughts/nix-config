@@ -9,15 +9,15 @@
           description = "The username of your user";
         };
         nerd-font = {
-          name = lib.mkOption {
+          tui = lib.mkOption {
             type = lib.types.str;
             default = "Hack Nerd Font Mono";
-            description = "The name of your preferred nerd font";
+            description = "Nerd Font family used by terminals";
           };
-          ui = lib.mkOption {
+          gui = lib.mkOption {
             type = lib.types.str;
             default = "Hack Nerd Font";
-            description = "Nerd Font family used by graphical UI (waybar); the Mono variant renders icons too small there.";
+            description = "Nerd Font family used by graphical UI; the Mono variant renders icons too small there";
           };
           package = lib.mkOption {
             type = lib.types.package;

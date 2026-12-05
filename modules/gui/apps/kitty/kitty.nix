@@ -54,7 +54,7 @@
       programs.kitty = {
         enable = true;
         font = {
-          name = osConfig.my.nerd-font.name;
+          name = osConfig.my.nerd-font.tui;
           size = 14;
         };
         settings = {

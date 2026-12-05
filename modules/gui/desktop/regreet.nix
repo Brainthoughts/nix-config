@@ -15,7 +15,7 @@
           name = "Bibata-Modern-Classic";
         };
         font = {
-          name = config.my.nerd-font.name;
+          name = config.my.nerd-font.gui;
           package = config.my.nerd-font.package;
         };
         settings = {

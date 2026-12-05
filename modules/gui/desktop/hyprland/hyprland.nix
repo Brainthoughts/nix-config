@@ -101,7 +101,7 @@
           enable = true;
           settings = {
             main = {
-              font = osConfig.my.nerd-font.name;
+              font = osConfig.my.nerd-font.gui;
               terminal = "${lib.getExe pkgs.kitty}";
               launch-prefix = "${lib.getExe pkgs.uwsm} app --";
             };
@@ -143,7 +143,7 @@
         mako = {
           enable = true;
           settings = {
-            font = osConfig.my.nerd-font.name;
+            font = osConfig.my.nerd-font.gui;
 
             background-color = c.bg1.hex;
             text-color = c.fg1.hex;
