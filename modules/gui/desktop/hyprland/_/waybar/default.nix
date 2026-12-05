@@ -46,6 +46,9 @@ in
     };
     style = ''
       /* carbonfox palette (my.colorscheme) */
+      window#waybar {
+        font-family: ${osConfig.my.nerd-font.name};
+      }
       @define-color nf_bg ${c.bg1};
       @define-color nf_fg ${c.fg1};
       /* nightfox inactive text is fg3; was ${c.bg4} (bg4) */
