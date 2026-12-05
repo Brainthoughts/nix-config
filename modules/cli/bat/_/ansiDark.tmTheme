@@ -29,8 +29,8 @@
                     <key>gutter</key>
                     <string>#00000001</string>
                     <key>gutterForeground</key>
-                    <!-- local: carbonfox fg3 instead of the terminal default fg -->
-                    <string>#7b7c7e</string>
+                    <!-- ANSI bright black (palette index 8) -->
+                    <string>#08000000</string>
                 </dict>
             </dict>
             <dict>
