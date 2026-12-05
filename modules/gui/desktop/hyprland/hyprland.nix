@@ -173,7 +173,7 @@
                 font_color = "rgb(${c.fg1.bare})";
                 font_family = osConfig.my.nerd-font.gui;
                 placeholder_text = ''<span foreground="##${c.fg3.bare}">Password...</span>'';
-                check_color = "rgb(${c.green.bare})";
+                check_color = "rgb(${c.yellow.bare})";
                 fail_color = "rgb(${c.red.bare})";
                 capslock_color = "rgb(${c.yellow.bare})";
                 fade_on_empty = false;
@@ -213,17 +213,6 @@
                 font_family = osConfig.my.nerd-font.gui;
                 font_size = 18;
                 position = "0, -130";
-                halign = "center";
-                valign = "center";
-              }
-              {
-                monitor = "";
-                text = "$LAYOUT";
-                color = "rgb(${c.fg3.bare})";
-                font_family = osConfig.my.nerd-font.gui;
-                font_size = 18;
-                onclick = "hyprctl switchxkblayout all next";
-                position = "280, -60";
                 halign = "center";
                 valign = "center";
               }
