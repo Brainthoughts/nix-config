@@ -19,7 +19,7 @@
         theme[inactive_fg]="${c.fg3}"
         theme[graph_text]="${c.fg2}"
         theme[meter_bg]="${c.bg3}"
-        theme[proc_misc]="${c.blue}"
+        theme[proc_misc]="${c.green_bright}"
         theme[cpu_box]="${c.green_bright}"
         theme[mem_box]="${c.yellow_bright}"
         theme[net_box]="${c.magenta_bright}"
@@ -30,8 +30,8 @@
         theme[temp_mid]="${c.magenta}"
         theme[temp_end]="${c.pink}"
 
-        theme[cpu_start]="${c.green}"
-        theme[cpu_mid]="${c.yellow}"
+        theme[cpu_start]="${c.blue}"
+        theme[cpu_mid]="${c.magenta}"
         theme[cpu_end]="${c.red}"
 
         theme[free_start]="${tint c.green}"
@@ -58,9 +58,9 @@
         theme[upload_mid]="${c.magenta}"
         theme[upload_end]="${c.magenta_bright}"
 
-        theme[process_start]="${c.blue}"
-        theme[process_mid]="${c.yellow}"
-        theme[process_end]="${c.red}"
+        theme[process_start]="${c.green_bright}"
+        theme[process_mid]="${c.green_bright}"
+        theme[process_end]="${c.green_bright}"
 
         theme[proc_pause_bg]="${c.red}"
         theme[proc_follow_bg]="${c.blue}"
@@ -77,7 +77,7 @@
           color_theme = "carbonfox";
           theme_background = true;
           truecolor = true;
-          proc_gradient = false;
+          proc_gradient = true;
           vim_keys = true;
           update_ms = 500;
         };
