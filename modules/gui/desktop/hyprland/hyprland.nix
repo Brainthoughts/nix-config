@@ -71,32 +71,6 @@
         colorScheme = "dark";
         # silence legacy warnings
         gtk4.theme = null;
-
-        gtk3.extraCss = ''
-          @define-color theme_bg_color ${c.bg1.hex};
-          @define-color theme_fg_color ${c.fg1.hex};
-          @define-color theme_base_color ${c.bg2.hex};
-          @define-color theme_text_color ${c.fg1.hex};
-          @define-color theme_selected_bg_color ${c.blue.hex};
-          @define-color theme_selected_fg_color ${c.bg1.hex};
-          @define-color insensitive_bg_color ${c.bg2.hex};
-          @define-color insensitive_fg_color ${c.fg3.hex};
-          @define-color insensitive_base_color ${c.bg1.hex};
-          @define-color theme_unfocused_bg_color ${c.bg1.hex};
-          @define-color theme_unfocused_fg_color ${c.fg3.hex};
-          @define-color theme_unfocused_text_color ${c.fg2.hex};
-          @define-color theme_unfocused_base_color ${c.bg1.hex};
-          @define-color theme_unfocused_selected_bg_color ${c.bg4.hex};
-          @define-color theme_unfocused_selected_fg_color ${c.fg1.hex};
-          @define-color unfocused_insensitive_color ${c.bg4.hex};
-          @define-color borders ${c.bg3.hex};
-          @define-color unfocused_borders ${c.bg2.hex};
-          @define-color warning_color ${c.yellow.hex};
-          @define-color error_color ${c.red.hex};
-          @define-color success_color ${c.green.hex};
-          @define-color content_view_bg ${c.bg1.hex};
-          @define-color text_view_bg ${c.bg1.hex};
-        '';
       };
 
       qt = {
