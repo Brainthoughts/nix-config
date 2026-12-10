@@ -114,12 +114,9 @@
       ];
 
       # Serena rewrites serena_config.yml (project registry, auth secret),
-      # so only seed it when absent instead of managing the file.
       home.activation.seedSerenaConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         mkdir -p ${lib.escapeShellArg serenaHome}
-        if [ ! -e ${lib.escapeShellArg (serenaHome + "/serena_config.yml")} ]; then
-          cp ${serenaConfig} ${lib.escapeShellArg (serenaHome + "/serena_config.yml")}
-        fi
+        cp ${serenaConfig} ${lib.escapeShellArg (serenaHome + "/serena_config.yml")}
       '';
 
       # Materialize the JDTLS distribution into the state volume with writable
